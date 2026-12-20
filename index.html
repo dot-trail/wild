@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wild Dog Trail Log</title>
+<meta name="description" content="CoreD's 元野犬トレーニング記録 Wild Dog Trail Log">
+<meta name="robots" content="noindex">
+<meta name="application-name" content="Wild Dog Trail Log">
+<meta name="apple-mobile-web-app-title" content="WD Trail Log">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#5d4116">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<style>
+html,body{margin:0;height:100%;background:#4a310e;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#fbfaf4}
+</style>
+</head>
+<body>
+<iframe id="app" title="Wild Dog Trail Log" allow="clipboard-write; web-share"></iframe>
+<script>
+(function () {
+  var APP = 'https://script.google.com/macros/s/AKfycbzdgB0cErJCfvzaGl8dUj0w3PCY9OWuamazKwcob09uFBL8L3MPvS8Wp1yJjzz1llj4PA/exec';
+  var KEY = 'wdtl_me';
+  var q = new URLSearchParams(location.search);
+  var me = q.get('me') || '';
+  var share = q.get('share') || '';
+  try {
+    if (me) localStorage.setItem(KEY, me);
+    else if (!share) me = localStorage.getItem(KEY) || '';
+  } catch (e) {}
+  var p = new URLSearchParams();
+  p.set('w', '1');
+  if (share) p.set('share', share);
+  else if (me) p.set('me', me);
+  document.getElementById('app').src = APP + '?' + p.toString();
+
+  window.addEventListener('message', function (e) {
+    if (!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin)) return;
+    var d = e.data;
+    if (!d || typeof d !== 'object') return;
+    if (d.type === 'wdtl-logout') {
+      try { localStorage.removeItem(KEY); } catch (x) {}
+      var u = new URL(location.href);
+      u.search = '';
+      history.replaceState(null, '', u.toString());
+    }
+  });
+})();
+</script>
+</body>
+</html>
